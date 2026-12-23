@@ -190,8 +190,7 @@ jobs:
   build:
     name: Build
     needs: [check_certs, check_status]
-    #runs-on: xcode-27
-    runs-on: macos-latest
+    runs-on: xcode-27
     permissions:
       contents: write
     if:
@@ -200,9 +199,6 @@ jobs:
         (vars.SCHEDULED_BUILD != 'false' && needs.check_status.outputs.IS_SECOND_IN_MONTH == 'true') ||
         (vars.SCHEDULED_SYNC != 'false' && needs.check_status.outputs.NEW_COMMITS == 'true' )
     steps:
-      - uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: latest-stable
       - name: Select Xcode version
         run: "sudo xcode-select --switch /Applications/Xcode_27.1.app/Contents/Developer"
 
