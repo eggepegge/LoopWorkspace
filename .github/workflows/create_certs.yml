@@ -23,8 +23,7 @@ jobs:
   create_certs:
     name: Certificates
     needs: validate
-    #runs-on: xcode-27
-    runs-on: macos-latest
+    runs-on: xcode-27
     outputs:
       new_certificate_needed: ${{ steps.set_output.outputs.new_certificate_needed }}
   
@@ -33,10 +32,6 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v5
 
-      - uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: latest-stable
-      
       # Patch Fastlane Match to not print tables
       - name: Patch Match Tables
         run: |
